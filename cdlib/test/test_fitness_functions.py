@@ -3,7 +3,7 @@ from cdlib.algorithms import louvain, eva
 import networkx as nx
 import numpy as np
 import random
-from cdlib import evaluation
+from cdlib import evaluation, NodeClustering
 
 
 class FitnessFunctionsTests(unittest.TestCase):
@@ -50,6 +50,12 @@ class FitnessFunctionsTests(unittest.TestCase):
 
         mod = evaluation.significance(g, communities)
         self.assertGreaterEqual(mod.score, 0)
+
+        # two paths of three nodes joined by an edge
+        g = nx.path_graph(6)
+        communities = NodeClustering([[0, 1, 2], [3, 4, 5]], g, "")
+        mod = evaluation.significance(g, communities)
+        self.assertAlmostEqual(mod.score, 2 * np.log(2))
 
     def test_pquality_indexes(self):
         g = nx.karate_club_graph()
