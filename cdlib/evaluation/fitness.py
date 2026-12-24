@@ -1107,8 +1107,9 @@ def significance(graph: nx.Graph, communities: object, **kwargs: dict) -> object
     """
     graph = convert_graph_formats(graph, nx.Graph)
     m = graph.number_of_edges()
+    n = graph.number_of_nodes()
 
-    binom = scipy.special.comb(m, 2, exact=True)
+    binom = scipy.special.comb(n, 2, exact=True)
     p = m / binom
 
     q = 0
