@@ -531,16 +531,18 @@ def partition_closeness_simple(
 
     1. Dao, Vinh-Loc, Cécile Bothorel, and Philippe Lenca. "Estimating the similarity of community detection methods based on cluster size distribution." International Conference on Complex Networks and their Applications. Springer, Cham, 2018.
     """
-    coms_a = sorted(list(set([len(c) for c in first_partition.communities])))
+    sizes_a = [len(c) for c in first_partition.communities]
+    coms_a = sorted(set(sizes_a))
     freq_a = defaultdict(int)
-    for a in coms_a:
+    for a in sizes_a:
         freq_a[a] += 1
     freq_a = [freq_a[a] for a in sorted(freq_a)]
     n_a = sum([coms_a[i] * freq_a[i] for i in range(0, len(coms_a))])
 
-    coms_b = sorted(list(set([len(c) for c in second_partition.communities])))
+    sizes_b = [len(c) for c in second_partition.communities]
+    coms_b = sorted(set(sizes_b))
     freq_b = defaultdict(int)
-    for b in coms_b:
+    for b in sizes_b:
         freq_b[b] += 1
     freq_b = [freq_b[b] for b in sorted(freq_b)]
     n_b = sum([coms_b[i] * freq_b[i] for i in range(0, len(coms_b))])
