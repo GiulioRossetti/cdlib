@@ -2,7 +2,7 @@ import unittest
 import networkx as nx
 import numpy as np
 from cdlib.algorithms import louvain, label_propagation_raghavan
-from cdlib import evaluation
+from cdlib import evaluation, NodeClustering
 
 
 class PartitionsComparisonsTests(unittest.TestCase):
@@ -114,6 +114,21 @@ class PartitionsComparisonsTests(unittest.TestCase):
 
         self.assertLessEqual(score.score, 1)
         self.assertGreaterEqual(score.score, 0)
+
+    def test_closeness_simple_multiplicity(self):
+        # same distinct sizes (2 and 10), different number of communities of each;
+        # each size is weighted by the fraction of nodes it covers
+        first = NodeClustering(
+            [[0, 1], [2, 3], [4, 5], list(range(6, 16))], nx.empty_graph(16)
+        )
+        second = NodeClustering(
+            [[0, 1], list(range(2, 12)), list(range(12, 22)), list(range(22, 32))],
+            nx.empty_graph(32),
+        )
+
+        score = evaluation.partition_closeness_simple(first, second)
+
+        self.assertAlmostEqual(score.score, 0.5 * (2 / 32 + 10 / 16))
 
     def test_clusim(self):
 
