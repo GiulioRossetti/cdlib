@@ -50,7 +50,9 @@ def __median(lst: list) -> int:
 def __out_degree_fraction(g: nx.Graph, coms: list) -> list:
     nds = []
     for n in coms:
-        nds.append(g.degree(n) - coms.degree(n))
+        degree = g.degree(n)
+        # an isolated node has no edge pointing outside
+        nds.append((degree - coms.degree(n)) / degree if degree > 0 else 0)
     return nds
 
 
