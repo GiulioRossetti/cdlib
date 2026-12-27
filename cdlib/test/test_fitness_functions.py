@@ -57,6 +57,24 @@ class FitnessFunctionsTests(unittest.TestCase):
         mod = evaluation.significance(g, communities)
         self.assertAlmostEqual(mod.score, 2 * np.log(2))
 
+    def test_odf(self):
+        # node 0 has no edge leaving its community, node 1 has one out of two
+        g = nx.path_graph(4)
+        communities = NodeClustering([[0, 1], [2, 3]], g, "")
+        self.assertEqual(evaluation.max_odf(g, communities, summary=False), [0.5, 0.5])
+        self.assertEqual(
+            evaluation.avg_odf(g, communities, summary=False), [0.25, 0.25]
+        )
+
+        g = nx.karate_club_graph()
+        mod = evaluation.max_odf(g, louvain(g))
+        self.assertLessEqual(mod.max, 1)
+
+        # an isolated node has no edges at all
+        g = nx.empty_graph(1)
+        communities = NodeClustering([[0]], g, "")
+        self.assertEqual(evaluation.max_odf(g, communities, summary=False), [0])
+
     def test_pquality_indexes(self):
         g = nx.karate_club_graph()
 
