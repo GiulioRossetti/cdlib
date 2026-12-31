@@ -879,18 +879,17 @@ def newman_girvan_modularity(
         raise ValueError("A graph without link has an undefined modularity")
 
     for node in graph:
-        try:
-            com = coms[node]
-            deg[com] = deg.get(com, 0.0) + graph.degree(node, weight="weight")
-            for neighbor, dt in graph[node].items():
-                weight = dt.get("weight", 1)
-                if coms[neighbor] == com:
-                    if neighbor == node:
-                        inc[com] = inc.get(com, 0.0) + float(weight)
-                    else:
-                        inc[com] = inc.get(com, 0.0) + float(weight) / 2.0
-        except:
-            pass
+        if node not in coms:  # the clustering may not cover all nodes
+            continue
+        com = coms[node]
+        deg[com] = deg.get(com, 0.0) + graph.degree(node, weight="weight")
+        for neighbor, dt in graph[node].items():
+            weight = dt.get("weight", 1)
+            if coms.get(neighbor) == com:
+                if neighbor == node:
+                    inc[com] = inc.get(com, 0.0) + float(weight)
+                else:
+                    inc[com] = inc.get(com, 0.0) + float(weight) / 2.0
 
     res = 0.0
     for com in set(coms.values()):
