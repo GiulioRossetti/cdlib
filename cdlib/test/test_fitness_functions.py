@@ -35,6 +35,13 @@ class FitnessFunctionsTests(unittest.TestCase):
         self.assertLessEqual(mod.score, np.sqrt(g.number_of_nodes()))
         self.assertGreaterEqual(mod.score, -0.5)
 
+        # two triangles joined by an edge, node 3 is in no community
+        g = nx.Graph([(0, 1), (0, 2), (1, 2), (2, 3), (3, 4), (3, 5), (4, 5)])
+        communities = NodeClustering([[0, 1, 2], [4, 5]], g, "")
+        mod = evaluation.newman_girvan_modularity(g, communities)
+        expected = 3 / 7 - (7 / 14) ** 2 + 1 / 7 - (4 / 14) ** 2
+        self.assertAlmostEqual(mod.score, expected)
+
     def test_surprise(self):
 
         g = nx.karate_club_graph()
